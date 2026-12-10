@@ -1,0 +1,542 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import { negocio, enlaceWhatsapp, enlaceRed } from '../lib/negocio';
+import { foto } from '../lib/fotos';
+
+const logosMarcas = import.meta.glob<{ default: ImageMetadata }>('/src/assets/marcas/*.png', { eager: true });
+const logoDe = (nombre?: string) => {
+  const m = negocio.marcas.find((x) => x.nombre === nombre);
+  return m ? logosMarcas[`/src/assets/marcas/${m.archivo}`]?.default : undefined;
+};
+
+type Precios = Record<string, string | null>;
+type Item = {
+  nombre: string;
+  marca?: string;
+  tipo?: string;
+  destacado?: string;
+  incluye?: string[];
+  precios?: Precios;
+  precio?: string;
+};
+
+const wa = enlaceWhatsapp();
+const logoBlanco = foto(negocio.fotos.logoBlanco)!;
+const portada = foto(negocio.fotos.portada)!;
+const instagram = enlaceRed('instagram', negocio.redes.instagram);
+const facebook = enlaceRed('facebook', negocio.redes.facebook);
+const telefonoHref = `tel:+503${negocio.telefono.replace(/\D/g, '')}`;
+const { tamanos, categorias } = negocio;
+
+const numero = (p: string | null | undefined) => (p ? Number(p.replace(/[^\d.]/g, '').split('.')[0]) : Infinity);
+const desdeDe = (c: (typeof categorias)[number]) => {
+  const items = ((c as { items?: Item[] }).items ?? []) as Item[];
+  const lista = ((c as { lista?: { precio: string }[] }).lista ?? []).map((l) => l.precio);
+  const todos = [...items.flatMap((i) => (i.precios ? Object.values(i.precios) : [i.precio])), ...lista];
+  return Math.min(...todos.map((p) => numero(p as string)));
+};
+const desdeGeneral = Math.min(...categorias.map(desdeDe));
+const desdePorTab = Object.fromEntries(categorias.map((c) => [c.id, desdeDe(c)]));
+
+// Antes y después: solo se muestra cuando las fotos existen en src/assets/fotos.
+const comparaciones = negocio.antesDespues.filter((p) => foto(p.antes) && foto(p.despues));
+---
+<Base titulo={`${negocio.nombre} | Detallado automotriz en San Salvador`} descripcion={negocio.descripcion}>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="progreso" aria-hidden="true"></div>
+
+  <header class="barra">
+    <div class="wrap barra__fila">
+      <a class="marca" href="#inicio" aria-label={`${negocio.nombre}, inicio`}>
+        <Image src={logoBlanco} alt="" width={88} class="marca__logo" />
+      </a>
+      <nav aria-label="Secciones">
+        <ul class="barra__enlaces">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#visita">Ubicación</a></li>
+        </ul>
+      </nav>
+      <a class="boton boton--acento boton--chico barra__wa" href={wa} target="_blank" rel="noopener" data-whatsapp="barra">
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. Portada -->
+    <section id="inicio" class="portada" aria-labelledby="titulo-portada">
+      <Image
+        src={portada}
+        alt={negocio.fotos.portadaAlt}
+        class="portada__foto"
+        widths={[640, 960, 1280, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="portada__velo"></div>
+      <div class="wrap portada__texto">
+        <h1 id="titulo-portada" class="entra" style="--i: 0">
+          <span>Detallado </span>
+          <span>automotriz </span>
+          <span class="portada__lugar">en San Salvador</span>
+        </h1>
+        <p class="portada__sub entra" style="--i: 1">
+          Lavados, ceras, cerámicos y corrección de pintura con P&amp;S, Meguiar's, Fusso y Gyeon.
+        </p>
+        <ul class="datos-rapidos entra" style="--i: 2" aria-label="Datos rápidos">
+          <li><strong>Desde ${desdeGeneral}</strong></li>
+          <li>{negocio.direccion.calle}</li>
+          <li>{negocio.direccion.zona}</li>
+        </ul>
+        <div class="acciones entra" style="--i: 3">
+          <a class="boton boton--acento" href={wa} target="_blank" rel="noopener" data-whatsapp="portada">
+            Cotizá por WhatsApp
+          </a>
+          <a class="boton boton--vidrio" href="#precios">Ver precios</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Marcas -->
+    <section class="marcas" aria-labelledby="titulo-marcas">
+      <h2 id="titulo-marcas" class="marcas__titulo wrap">Productos que usamos</h2>
+      <!-- Cinta continua: la segunda copia es solo visual -->
+      <div class="cinta">
+        {
+          [0, 1].map((copia) => (
+            <ul class="cinta__pista" aria-hidden={copia === 1 ? 'true' : undefined}>
+              {[...negocio.marcas, ...negocio.marcas].map((m) => {
+                const img = logosMarcas[`/src/assets/marcas/${m.archivo}`]?.default;
+                return img ? (
+                  <li>
+                    <Image src={img} alt={copia === 1 ? '' : m.nombre} height={64} class="marcas__logo" />
+                  </li>
+                ) : null;
+              })}
+            </ul>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 3. Servicios: mosaico de fotos -->
+    <section id="servicios" class="seccion noche" aria-labelledby="titulo-servicios">
+      <div class="wrap">
+        <div class="encabezado" data-revelar>
+          <h2 id="titulo-servicios">Lo que le hacemos a tu carro</h2>
+          <p>Elegí un servicio y te llevamos directo a sus precios.</p>
+        </div>
+        <ul class="mosaico">
+          {
+            negocio.mosaico.map((t, i) => {
+              const img = foto(t.foto);
+              return (
+                <li class:list={['mosaico__item', `mosaico__item--${i + 1}`]} data-revelar>
+                  <a href="#precios" data-ir-tab={t.tab} class="mosaico__enlace">
+                    {img && (
+                      <Image
+                        src={img}
+                        alt={t.alt}
+                        widths={[480, 800, 1200]}
+                        sizes={i === 0 ? '(min-width: 960px) 50vw, 100vw' : '(min-width: 960px) 25vw, 50vw'}
+                        class="mosaico__foto"
+                      />
+                    )}
+                    <span class="mosaico__texto">
+                      <span class="mosaico__titulo">{t.titulo}</span>
+                      <span class="mosaico__desde">Desde ${desdePorTab[t.tab]}</span>
+                    </span>
+                    <span class="mosaico__flecha" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Antes y después: comparador deslizable con fotos reales del local -->
+    {
+      comparaciones.length > 0 && (
+        <section id="resultados" class="seccion hueso" aria-labelledby="titulo-resultados">
+          <div class="wrap">
+            <div class="encabezado" data-revelar>
+              <h2 id="titulo-resultados">Antes y después</h2>
+              <p>Deslizá para comparar. Fotos de trabajos hechos en el local.</p>
+            </div>
+            <div class="resultados">
+              {comparaciones.map((par) => {
+                const antes = foto(par.antes)!;
+                const despues = foto(par.despues)!;
+                return (
+                  <figure class="comparador" data-revelar>
+                    <div class="comparador__marco" style="--corte: 50%">
+                      <Image src={despues} alt={`${par.titulo} después del servicio`} widths={[480, 800, 1100]} sizes="(min-width: 960px) 34vw, 100vw" class="comparador__foto" />
+                      <Image src={antes} alt={`${par.titulo} antes del servicio`} widths={[480, 800, 1100]} sizes="(min-width: 960px) 34vw, 100vw" class="comparador__foto comparador__antes" />
+                      <span class="comparador__linea" aria-hidden="true"><span class="comparador__perilla"></span></span>
+                      <span class="sello">Antes</span>
+                      <span class="sello sello--acento sello--derecha">Después</span>
+                      <input class="comparador__rango" type="range" min="0" max="100" value="50" aria-label={`Comparar ${par.titulo.toLowerCase()} antes y después`} />
+                    </div>
+                    <figcaption class="comparador__titulo">{par.titulo}</figcaption>
+                  </figure>
+                );
+              })}
+              <figure class="clip" data-revelar>
+                <video class="clip__video" src={negocio.video.archivo} poster={negocio.video.poster} muted loop playsinline autoplay preload="metadata" aria-label="Video: faro de un carro rojo en el local"></video>
+                <figcaption class="comparador__titulo">{negocio.video.titulo}</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- 4. Precios por categoría -->
+    <section id="precios" class="seccion noche" aria-labelledby="titulo-precios">
+      <div class="wrap">
+        <div class="encabezado" data-revelar>
+          <h2 id="titulo-precios">Precios</h2>
+          <p>Elegí el tamaño de tu vehículo y los precios se ajustan.</p>
+        </div>
+
+        <div class="controles">
+          <div class="pestanas" role="tablist" aria-label="Categorías de servicio">
+            {
+              categorias.map((c, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`tab-${c.id}`}
+                  aria-controls={`panel-${c.id}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  tabindex={i === 0 ? 0 : -1}
+                  data-tab={c.id}
+                  class="pestana"
+                >
+                  {c.nombre}
+                </button>
+              ))
+            }
+          </div>
+          <fieldset class="tamanos">
+            <legend>Tamaño de tu vehículo</legend>
+            <div class="tamanos__opciones">
+              {
+                tamanos.map((t, i) => (
+                  <label class="tamano">
+                    <input type="radio" name="tamano" value={t.id} checked={i === 0} />
+                    <span>{t.nombre}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+        </div>
+
+        {
+          categorias.map((c, ci) => {
+            const img = foto(c.foto);
+            const items = ((c as { items?: Item[] }).items ?? []) as Item[];
+            const lista = (c as { lista?: { nombre: string; precio: string }[] }).lista;
+            return (
+              <div
+                class="panel"
+                role="tabpanel"
+                id={`panel-${c.id}`}
+                aria-labelledby={`tab-${c.id}`}
+                data-panel={c.id}
+                data-activo={ci === 0 ? 'true' : 'false'}
+              >
+                <div class="panel__cabeza">
+                  {img && (
+                    <Image src={img} alt={c.fotoAlt} widths={[480, 800]} sizes="(min-width: 960px) 360px, 100vw" class="panel__foto" />
+                  )}
+                  <div class="panel__intro">
+                    <h3 class="panel__titulo">{c.nombre}</h3>
+                    <p>{c.resumen}</p>
+                    <p class="panel__desde">
+                      Desde <strong>${desdeDe(c)}</strong>
+                    </p>
+                  </div>
+                </div>
+
+                {items.length > 0 && (
+                  <ul class="planes">
+                    {items.map((it) => {
+                      const logo = logoDe(it.marca);
+                      return (
+                        <li class:list={['plan', { 'plan--destacado': it.destacado }]} data-revelar>
+                          <div class="plan__cabeza">
+                            <div>
+                              <h4 class="plan__nombre">{it.nombre}</h4>
+                              {it.tipo && <p class="plan__tipo">{it.tipo}</p>}
+                            </div>
+                            {logo && <Image src={logo} alt={it.marca!} height={44} class="plan__marca" />}
+                          </div>
+                          {it.destacado && <p class="plan__sello">{it.destacado}</p>}
+
+                          <div class="plan__precio">
+                            {it.precios ? (
+                              tamanos.map((t, ti) => (
+                                <span class="plan__monto" data-tamano={t.id} data-activo={ti === 0 ? 'true' : 'false'}>
+                                  {it.precios![t.id] ?? 'Consultá'}
+                                </span>
+                              ))
+                            ) : (
+                              <span class="plan__monto" data-activo="true">{it.precio}</span>
+                            )}
+                            <span class="plan__para">
+                              {it.precios
+                                ? tamanos.map((t, ti) => (
+                                    <span data-tamano={t.id} data-activo={ti === 0 ? 'true' : 'false'}>
+                                      {t.nombre}
+                                    </span>
+                                  ))
+                                : 'Precio único'}
+                            </span>
+                          </div>
+
+                          {it.incluye && it.incluye.length > 0 && (
+                            <ul class="incluye">
+                              {it.incluye.map((x) => (
+                                <li>{x}</li>
+                              ))}
+                            </ul>
+                          )}
+
+                          {it.precios && (
+                            <dl class="plan__todos">
+                              {tamanos.map((t, ti) => (
+                                <div data-tamano={t.id} data-activo={ti === 0 ? 'true' : 'false'}>
+                                  <dt>{t.corto}</dt>
+                                  <dd>{it.precios![t.id] ?? 'Consultá'}</dd>
+                                </div>
+                              ))}
+                            </dl>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+
+                {lista && (
+                  <dl class="lista">
+                    {lista.map((s) => (
+                      <div class="lista__fila">
+                        <dt>{s.nombre}</dt>
+                        <dd>{s.precio}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            );
+          })
+        }
+        <p class="nota">Precios de referencia. El precio final se confirma al ver el vehículo.</p>
+      </div>
+    </section>
+
+    <!-- Galería del local -->
+    <section id="galeria" class="seccion hueso" aria-labelledby="titulo-galeria">
+      <div class="wrap">
+        <div class="encabezado" data-revelar>
+          <h2 id="titulo-galeria">En el taller</h2>
+          <p>Carros que pasaron por el local. Todas las fotos son nuestras.</p>
+        </div>
+        <ul class="galeria">
+          {
+            negocio.galeria.map((g, i) => {
+              const img = foto(g.foto);
+              return img ? (
+                <li class:list={['galeria__item', `galeria__item--${i + 1}`]} data-revelar>
+                  <Image src={img} alt={g.alt} widths={[480, 800, 1200]} sizes="(min-width: 960px) 33vw, 50vw" class="galeria__foto" />
+                </li>
+              ) : null;
+            })
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Visita: la dirección en grande sobre el acento -->
+    <section id="visita" class="seccion visita" aria-labelledby="titulo-visita">
+      <div class="wrap visita__fila">
+        <div>
+          <h2 id="titulo-visita" class="visita__calle">
+            <span>Calle&nbsp;2</span>
+          </h2>
+          <p class="visita__ciudad">Local 128 · {negocio.direccion.zona}</p>
+          <p class="visita__nota">{negocio.direccion.entre}, {negocio.direccion.ciudad}.</p>
+          <div class="acciones">
+            <a class="boton boton--negro" href={negocio.direccion.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="boton boton--linea-negra" href={telefonoHref}>Llamar al {negocio.telefono}</a>
+          </div>
+        </div>
+        <div class="horario" data-revelar>
+          <h3>Horario</h3>
+          <dl>
+            {
+              negocio.horario.map((h) => (
+                <div class:list={['horario__fila', { 'horario__fila--cerrado': h.horas === 'Cerrado' }]} data-dias={h.dias}>
+                  <dt>{h.dias}</dt>
+                  <dd>{h.horas}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Cómo funciona -->
+    <section id="como-funciona" class="seccion hueso" aria-labelledby="titulo-pasos">
+      <div class="wrap">
+        <h2 id="titulo-pasos">Cómo funciona</h2>
+        <ol class="pasos">
+          {
+            negocio.pasos.map((p) => (
+              <li class="paso" data-revelar>
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Cotizar -->
+    <section id="cotizar" class="seccion noche" aria-labelledby="titulo-cotizar">
+      <div class="wrap contacto">
+        <div class="contacto__intro">
+          <h2 id="titulo-cotizar">Pedí tu cotización</h2>
+          <p>
+            Dejanos tus datos y te respondemos por WhatsApp. Si ya sabés qué querés, escribinos directo y agendamos.
+          </p>
+          <a class="boton boton--acento" href={wa} target="_blank" rel="noopener" data-whatsapp="contacto">
+            Escribinos por WhatsApp
+          </a>
+        </div>
+
+        <form id="form-cotizacion" class="formulario" novalidate data-revelar>
+          <div class="campos">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required />
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono o WhatsApp</label>
+              <input
+                id="telefono"
+                name="telefono"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="7000 0000"
+                maxlength="20"
+                required
+                aria-describedby="telefono-ayuda"
+              />
+              <small id="telefono-ayuda" class="ayuda">Entre 8 y 15 dígitos.</small>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="vehiculo">Vehículo <span class="opcional">(opcional)</span></label>
+            <input id="vehiculo" name="vehiculo" type="text" maxlength="80" placeholder="Marca, modelo y año. Ej.: Toyota Hilux 2020" />
+          </div>
+          <div class="campo">
+            <label for="servicio">Servicio</label>
+            <select id="servicio" name="servicio">
+              {
+                categorias.map((c) => {
+                  const items = ((c as { items?: Item[] }).items ?? []) as Item[];
+                  const lista = (c as { lista?: { nombre: string }[] }).lista ?? [];
+                  return (
+                    <optgroup label={c.nombre}>
+                      {[...items.map((i) => i.nombre), ...lista.map((l) => l.nombre)].map((n) => (
+                        <option value={n}>{n}</option>
+                      ))}
+                    </optgroup>
+                  );
+                })
+              }
+              <optgroup label="Otro">
+                <option value="No sé / otro">No sé, quiero que me recomienden</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="mensaje">Mensaje <span class="opcional">(opcional)</span></label>
+            <textarea id="mensaje" name="mensaje" rows="3" maxlength="500"></textarea>
+          </div>
+
+          <!-- Campo trampa para bots: las personas no lo ven ni lo llenan -->
+          <div class="trampa" aria-hidden="true">
+            <label for="sitio_web">No llenés este campo</label>
+            <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <p class="privacidad">
+            <strong>Privacidad:</strong> usamos tu nombre, teléfono y los datos del vehículo solo para responder tu
+            cotización. No los compartimos ni los usamos para publicidad. Si querés que los borremos, pedínoslo por
+            WhatsApp.
+          </p>
+
+          <button class="boton boton--acento boton--ancho" type="submit">Enviar solicitud</button>
+
+          <div class="estado" role="status" aria-live="polite" hidden>
+            <p class="estado__texto"></p>
+            <a class="boton boton--acento estado__wa" href={wa} target="_blank" rel="noopener" data-whatsapp="error-formulario" hidden>
+              Escribinos por WhatsApp
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="wrap pie__fila">
+      <Image src={logoBlanco} alt={negocio.nombre} width={140} class="pie__logo" />
+      <p class="pie__datos">
+        {negocio.direccion.calle}, {negocio.direccion.zona}, {negocio.direccion.ciudad}<br />
+        <a href={telefonoHref}>{negocio.telefono}</a>
+      </p>
+      {
+        (instagram || facebook) && (
+          <ul class="pie__redes">
+            {instagram && <li><a href={instagram} target="_blank" rel="noopener">Instagram</a></li>}
+            {facebook && <li><a href={facebook} target="_blank" rel="noopener">Facebook</a></li>}
+          </ul>
+        )
+      }
+      <p class="pie__legal">
+        © {new Date().getFullYear()} {negocio.nombre}. P&amp;S, Meguiar's, Fusso y Gyeon son marcas de sus respectivos
+        dueños.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Barra de acciones en celular -->
+  <nav class="barra-movil" aria-label="Acciones rápidas">
+    <a class="boton boton--acento" href={wa} target="_blank" rel="noopener" data-whatsapp="barra-movil">WhatsApp</a>
+    <a class="boton boton--vidrio" href={negocio.direccion.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+  </nav>
+
+  <script>
+    import '../scripts/contacto';
+    import '../scripts/horario';
+    import '../scripts/precios';
+    import '../scripts/animaciones';
+  </script>
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { negocio } from '../lib/negocio';
+---
+<Base titulo={`Página no encontrada | ${negocio.nombre}`} descripcion={negocio.descripcion}>
+  <main class="seccion">
+    <div class="contenedor">
+      <h1>No encontramos esta página</h1>
+      <p><a class="boton" href="/">Volver al inicio</a></p>
+    </div>
+  </main>
+</Base>

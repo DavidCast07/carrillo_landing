@@ -1,0 +1,490 @@
+{
+  "nombre": "Carrillo Car Detailing",
+  "descripcion": "Detallado automotriz en la Zona Rosa, San Benito, San Salvador. Lavados, ceras, cerámicos Fusso y Gyeon, corrección de pintura y abrillantado con productos P&S y Meguiar's. Desde $20.",
+  "sitioUrl": "[URL_DEL_SITIO]",
+  "idioma": "es-SV",
+  "whatsapp": "50376287260",
+  "telefono": "7628 7260",
+  "mensajeWhatsapp": "Hola, quiero cotizar un servicio de detallado para mi vehículo.",
+  "direccion": {
+    "calle": "Calle 2, local 128",
+    "entre": "Entre Calle Loma Linda y Calle La Mascota",
+    "zona": "Zona Rosa, San Benito",
+    "ciudad": "San Salvador",
+    "mapa": "https://maps.app.goo.gl/pyBmSuqjp9PsnoSS8"
+  },
+  "horario": [
+    {
+      "dias": "Lunes a jueves",
+      "horas": "8:00 a. m. – 6:00 p. m."
+    },
+    {
+      "dias": "Viernes",
+      "horas": "8:00 a. m. – 5:30 p. m."
+    },
+    {
+      "dias": "Sábado",
+      "horas": "Cerrado"
+    },
+    {
+      "dias": "Domingo",
+      "horas": "8:00 a. m. – 4:00 p. m."
+    }
+  ],
+  "redes": {
+    "instagram": "https://www.instagram.com/carrillocardetailing/",
+    "facebook": "https://www.facebook.com/profile.php?id=61570473552246"
+  },
+  "colores": {
+    "azul": "#1d5cff",
+    "azulOscuro": "#1432f2",
+    "azulClaro": "#1793d1",
+    "cian": "#38b6ff",
+    "fondo": "#07080c"
+  },
+  "fotos": {
+    "logo": "logo.jpg",
+    "logoBlanco": "logo-blanco.png",
+    "portada": "local/portada-espuma.jpg",
+    "portadaAlt": "Carro cubierto de espuma frente al rótulo de Carrillo Car Detailing",
+    "compartir": "logo.jpg"
+  },
+  "marcas": [
+    {
+      "nombre": "P&S",
+      "archivo": "ps.png"
+    },
+    {
+      "nombre": "Meguiar's",
+      "archivo": "meguiars.png"
+    },
+    {
+      "nombre": "Fusso Coat",
+      "archivo": "fusso.png"
+    },
+    {
+      "nombre": "Gyeon",
+      "archivo": "gyeon.png"
+    }
+  ],
+  "tamanos": [
+    {
+      "id": "sedan",
+      "nombre": "Sedán",
+      "corto": "Sedán"
+    },
+    {
+      "id": "suv",
+      "nombre": "SUV / Camioneta",
+      "corto": "SUV"
+    },
+    {
+      "id": "pickup",
+      "nombre": "Pick up",
+      "corto": "Pick up"
+    },
+    {
+      "id": "xl",
+      "nombre": "Vehículo XL",
+      "corto": "XL"
+    }
+  ],
+  "categorias": [
+    {
+      "id": "detallados",
+      "nombre": "Detallados",
+      "resumen": "Lavado premium, interior y exterior con la línea P&S.",
+      "foto": "local/lavado-presion.jpg",
+      "fotoAlt": "Lavado a presión de un Dodge Challenger en el local",
+      "items": [
+        {
+          "nombre": "Carrillo Pro-Exterior",
+          "marca": "P&S",
+          "incluye": [
+            "Lavado premium con shampoo Pearl",
+            "Descontaminación de rines con Brake Buster",
+            "Protección de pintura con Cherry Speed Wax",
+            "Restauración de molduras con Bumpercoat",
+            "Brillo de neumáticos con Wipe N Shine"
+          ],
+          "precios": {
+            "sedan": "$35",
+            "suv": "$45",
+            "pickup": "$45",
+            "xl": "$55"
+          }
+        },
+        {
+          "nombre": "Interior Spa & Wash",
+          "marca": "P&S",
+          "incluye": [
+            "Limpieza profunda de tableros y puertas con Swift",
+            "Acondicionamiento de cueros con Leather Treatment",
+            "Lavado exterior con Pearl y llantas con Wipe N Shine"
+          ],
+          "precios": {
+            "sedan": "$35",
+            "suv": "$50",
+            "pickup": "$50",
+            "xl": "$60"
+          }
+        },
+        {
+          "nombre": "Full P&S Experience",
+          "marca": "P&S",
+          "destacado": "El más completo",
+          "incluye": [
+            "Todo el Pro-Exterior",
+            "Todo el Interior Spa & Wash",
+            "Interior y exterior en una sola visita"
+          ],
+          "precios": {
+            "sedan": "$50",
+            "suv": "$75",
+            "pickup": "$75",
+            "xl": "$95"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ceras",
+      "nombre": "Ceras y selladores",
+      "resumen": "Pasteado a máquina y selladores Meguiar's que protegen meses.",
+      "foto": "local/cera-cleaner-wax.jpg",
+      "fotoAlt": "Cera Meguiar's Cleaner Wax sobre un carro rojo",
+      "items": [
+        {
+          "nombre": "Gold Class",
+          "marca": "Meguiar's",
+          "tipo": "Cera",
+          "incluye": [
+            "Lavado básico",
+            "Pasteado a máquina con cera Gold Class",
+            "Aspirado completo de interior"
+          ],
+          "precios": {
+            "sedan": "$20",
+            "suv": "$30",
+            "pickup": "$30",
+            "xl": "$35"
+          }
+        },
+        {
+          "nombre": "Ultimate Paste Wax",
+          "marca": "Meguiar's",
+          "tipo": "Cera",
+          "incluye": [
+            "Lavado básico",
+            "Pasteado a máquina con Ultimate Paste Wax",
+            "Aspirado completo de interior"
+          ],
+          "precios": {
+            "sedan": "$30",
+            "suv": "$40",
+            "pickup": "$40",
+            "xl": "$45"
+          }
+        },
+        {
+          "nombre": "Ceramic Wax",
+          "marca": "Meguiar's",
+          "tipo": "Sellador · dura 4 meses",
+          "destacado": "Dura 4 meses",
+          "incluye": [
+            "Lavado con shampoo Meguiar's",
+            "Descontaminación con claybar",
+            "Aspirado completo de interior",
+            "Aplicación de Ceramic Wax"
+          ],
+          "precios": {
+            "sedan": "$40",
+            "suv": "$50",
+            "pickup": "$50",
+            "xl": "$60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ceramicos",
+      "nombre": "Cerámicos",
+      "resumen": "Recubrimientos Fusso, Gyeon y Meguiar's para un brillo que repele el agua.",
+      "foto": "local/ceramico-gyeon.jpg",
+      "fotoAlt": "Gyeon Quick View, uno de los productos cerámicos que usamos",
+      "items": [
+        {
+          "nombre": "Cerámico Fusso",
+          "marca": "Fusso Coat",
+          "incluye": [
+            "Recubrimiento cerámico Fusso Coat"
+          ],
+          "precios": {
+            "sedan": "$165",
+            "suv": "$180",
+            "pickup": "$195",
+            "xl": "$235"
+          }
+        },
+        {
+          "nombre": "Ultimate Ceramic Coating",
+          "marca": "Meguiar's",
+          "incluye": [
+            "Lavado con shampoo Meguiar's",
+            "Descontaminación con claybar",
+            "Compound y polish",
+            "Aplicación de Ceramic Coating",
+            "De regalo: pulido de parabrisas"
+          ],
+          "precios": {
+            "sedan": "$200",
+            "suv": "$225",
+            "pickup": "$280",
+            "xl": "$280"
+          }
+        },
+        {
+          "nombre": "Cerámico Gyeon",
+          "marca": "Gyeon",
+          "tipo": "Dura 1 año",
+          "destacado": "Dura 1 año",
+          "incluye": [
+            "Recubrimiento cerámico Gyeon con duración de 1 año"
+          ],
+          "precios": {
+            "sedan": "$250",
+            "suv": "$285",
+            "pickup": "$325",
+            "xl": "$325"
+          }
+        },
+        {
+          "nombre": "Mantenimiento cerámico",
+          "incluye": [
+            "Para vehículos que ya tienen cerámico"
+          ],
+          "precios": {
+            "sedan": "$50",
+            "suv": "$75",
+            "pickup": "$90",
+            "xl": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "correccion",
+      "nombre": "Corrección de pintura",
+      "resumen": "Pulido por etapas para quitar marcas y devolverle la profundidad a la pintura.",
+      "foto": "local/correccion-capo.jpg",
+      "fotoAlt": "Capó con la mitad corregida y la mitad sin corregir",
+      "items": [
+        {
+          "nombre": "Corrección de pintura",
+          "incluye": [
+            "Pulido a máquina de toda la carrocería"
+          ],
+          "precios": {
+            "sedan": "$125",
+            "suv": "$150",
+            "pickup": "$180",
+            "xl": "$200"
+          }
+        },
+        {
+          "nombre": "Restauración de plásticos",
+          "incluye": [
+            "Molduras y plásticos exteriores"
+          ],
+          "precio": "$35"
+        },
+        {
+          "nombre": "Pulido de silvines",
+          "precio": "$25"
+        }
+      ]
+    },
+    {
+      "id": "abrillantado",
+      "nombre": "Abrillantado",
+      "resumen": "Brillo de pintura y pasteado a máquina.",
+      "foto": "local/abrillantado-rupes.jpg",
+      "fotoAlt": "Pulimentos Rupes para abrillantado",
+      "items": [
+        {
+          "nombre": "Abrillantado de pintura",
+          "incluye": [
+            "Abrillantado a máquina de la pintura"
+          ],
+          "precios": {
+            "sedan": "$85",
+            "suv": "$100",
+            "pickup": "$125",
+            "xl": "$150"
+          }
+        },
+        {
+          "nombre": "Pasteado a máquina P&S",
+          "marca": "P&S",
+          "incluye": [
+            "Pasteado a máquina con productos P&S"
+          ],
+          "precios": {
+            "sedan": "$20",
+            "suv": "$30",
+            "pickup": "$35",
+            "xl": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "individuales",
+      "nombre": "Individuales",
+      "resumen": "Para cuando solo necesitás una cosa.",
+      "foto": "local/rin-pulido.jpg",
+      "fotoAlt": "Rin pulido con caliper amarillo",
+      "lista": [
+        {
+          "nombre": "Lavado de motor",
+          "precio": "$20"
+        },
+        {
+          "nombre": "Limpieza de cromos",
+          "precio": "$25"
+        },
+        {
+          "nombre": "Descontaminación de vidrios",
+          "precio": "$50 – $90"
+        },
+        {
+          "nombre": "Descontaminación de vidrios + Quickview",
+          "precio": "$40"
+        },
+        {
+          "nombre": "Limpieza de tapicería",
+          "precio": "$85"
+        },
+        {
+          "nombre": "Limpieza de asientos",
+          "precio": "$50"
+        },
+        {
+          "nombre": "Detallado de asientos de cuero",
+          "precio": "$25 – $35"
+        },
+        {
+          "nombre": "Detallado de interior (tablero)",
+          "precio": "$20"
+        },
+        {
+          "nombre": "Pulido de rines",
+          "precio": "$60"
+        },
+        {
+          "nombre": "Descontaminación de rines",
+          "precio": "$20"
+        }
+      ]
+    }
+  ],
+  "mosaico": [
+    {
+      "titulo": "Detallados",
+      "tab": "detallados",
+      "foto": "local/lavado-espuma-z4.jpg",
+      "alt": "BMW Z4 cubierto de espuma en el local"
+    },
+    {
+      "titulo": "Interiores",
+      "tab": "detallados",
+      "foto": "local/interior-cuero.jpg",
+      "alt": "Limpieza de asiento de cuero, mitad limpia y mitad sin limpiar"
+    },
+    {
+      "titulo": "Cerámicos",
+      "tab": "ceramicos",
+      "foto": "local/ceramico-gotas.jpg",
+      "alt": "Gotas de agua sobre pintura con cerámico"
+    },
+    {
+      "titulo": "Corrección de pintura",
+      "tab": "correccion",
+      "foto": "local/correccion-5050.jpg",
+      "alt": "Capó con cinta: mitad corregida y mitad sin corregir"
+    },
+    {
+      "titulo": "Abrillantado",
+      "tab": "abrillantado",
+      "foto": "local/cera-reflejo.jpg",
+      "alt": "Reflejo sobre el capó negro después del encerado"
+    },
+    {
+      "titulo": "Rines y llantas",
+      "tab": "individuales",
+      "foto": "local/rin-llanta.jpg",
+      "alt": "Rin negro con caliper amarillo y llanta brillante"
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": "Escribinos",
+      "texto": "Contanos qué vehículo tenés y qué servicio te interesa."
+    },
+    {
+      "titulo": "Agendamos",
+      "texto": "Te confirmamos precio, día y hora."
+    },
+    {
+      "titulo": "Traelo al local",
+      "texto": "Calle 2, local 128, Zona Rosa, San Benito."
+    },
+    {
+      "titulo": "Recogelo listo",
+      "texto": "Te avisamos cuando tu vehículo está terminado."
+    }
+  ],
+  "antesDespues": [
+    {
+      "titulo": "Faros",
+      "antes": "local/faro-antes.jpg",
+      "despues": "local/faro-despues.jpg"
+    },
+    {
+      "titulo": "Motor",
+      "antes": "local/motor-antes.jpg",
+      "despues": "local/motor-despues.jpg"
+    }
+  ],
+  "video": {
+    "archivo": "/video/faro.mp4",
+    "poster": "/video/faro.jpg",
+    "titulo": "Faro en proceso"
+  },
+  "galeria": [
+    {
+      "foto": "local/local-pickup-espuma.jpg",
+      "alt": "Pick up negra con espuma frente al rótulo del local"
+    },
+    {
+      "foto": "local/challenger.jpg",
+      "alt": "Dodge Challenger gris terminado bajo el techo del local"
+    },
+    {
+      "foto": "local/local-nissan.jpg",
+      "alt": "Nissan Sentra blanco frente a los rótulos de Carrillo"
+    },
+    {
+      "foto": "local/z4-terminado.jpg",
+      "alt": "BMW Z4 recién lavado en el local"
+    },
+    {
+      "foto": "local/interior-volante.jpg",
+      "alt": "Interior de un Dodge Challenger después del detallado"
+    },
+    {
+      "foto": "local/productos-meguiars.jpg",
+      "alt": "Productos Meguiar's que usamos junto a un carro blanco"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+---
+// Busca la foto en src/assets/fotos y la optimiza con Astro.
+// Si el archivo todavía no existe, muestra un recuadro [FOTO: archivo] para saber cuál falta.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/fotos/**/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+
+interface Props {
+  archivo: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  prioridad?: boolean;
+}
+const { archivo, alt, sizes = '100vw', class: clase, prioridad = false } = Astro.props;
+const foto = fotos[`/src/assets/fotos/${archivo}`]?.default;
+---
+{
+  foto ? (
+    <Image
+      src={foto}
+      alt={alt}
+      widths={[480, 800, 1200, 1600].filter((w) => w <= foto.width)}
+      sizes={sizes}
+      class={clase}
+      loading={prioridad ? 'eager' : 'lazy'}
+      fetchpriority={prioridad ? 'high' : 'auto'}
+    />
+  ) : (
+    <div class:list={['foto-pendiente', clase]} role="img" aria-label={`Foto pendiente: ${alt}`}>
+      <span class="marcador">[FOTO: {archivo}]</span>
+    </div>
+  )
+}

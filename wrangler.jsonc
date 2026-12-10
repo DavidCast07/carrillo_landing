@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Nombre del Worker: define la dirección carrillo-landing.<tu-subdominio>.workers.dev
+  "name": "carrillo-landing",
+  "compatibility_date": "2026-12-01",
+  // Solo archivos estáticos: no hay código de servidor.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
